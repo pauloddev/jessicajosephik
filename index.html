@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="pt-BR"><head>
+<link rel="preload" href="trilha.mp3" as="audio"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Jéssica Josephik | Assessoria e Celebração · São Vicente-SP</title>
 <meta name="claude:search" content="Linkpage da Jéssica Josephik, assessoria e celebração de festas, fotografia e videografia em São Vicente-SP, com intro do logo, carrossel de vídeos, galeria e contatos.">
 <meta name="description" content="Jéssica Josephik: assessoria, celebração, fotografia e videografia para a sua festa. São Vicente-SP. Deus realiza sonhos e eu salvo as tuas memórias.">
@@ -101,6 +102,7 @@ body::after{width:340px;height:340px;right:-110px;top:62%;background:radial-grad
 @keyframes up{to{transform:translateY(-100%);visibility:hidden}}
 @media(prefers-reduced-motion:reduce){.intro{animation-delay:.6s}.intro img{animation:none}}
 </style></head><body>
+<audio id="bgm" src="trilha.mp3" loop preload="auto"></audio>
 <div class="intro" aria-hidden="true"><img src="img/logo.png" alt=""></div>
 <div class="topbg"></div>
 <main class="page">
@@ -185,12 +187,13 @@ window.addEventListener('resize',render);render();
 document.addEventListener('visibilitychange',function(){if(!document.hidden)render()});
 })();
 </script>
-<audio id="bgm" src="trilha.mp3" loop preload="auto"></audio>
 <button id="snd" aria-label="Ligar ou desligar a música" title="Música"><svg id="son" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 010 7"/><path d="M19 6a8.5 8.5 0 010 12"/></svg><svg id="soff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/></svg></button>
 <style>#snd{position:fixed;top:14px;right:14px;z-index:55;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.6);background:rgba(90,20,32,.78);color:#fffaf3;display:grid;place-items:center;cursor:pointer;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 1px 1px rgba(255,255,255,.5),0 8px 20px rgba(90,20,32,.3);transition:background .3s,transform .25s}#snd:hover{background:rgba(217,164,65,.92);color:#2e0a12;transform:scale(1.08)}#snd svg{width:20px;height:20px}</style>
 <script>(function(){var a=document.getElementById('bgm'),b=document.getElementById('snd'),on=document.getElementById('son'),off=document.getElementById('soff'),user=null;a.volume=.6;
 function ui(){var pl=!a.paused;on.style.display=pl?'':'none';off.style.display=pl?'none':''}
-function go(){var p=a.play();if(p&&p.then)p.then(ui).catch(function(){ui()})}
+function fade(){var v=0;a.volume=0;var t=setInterval(function(){v+=.05;if(v>=.6){v=.6;clearInterval(t)}a.volume=v},120)}
+function go(){var fresh=a.currentTime<.2,p=a.play();if(p&&p.then)p.then(function(){if(fresh)fade();ui()}).catch(function(){ui()})}
+a.addEventListener('canplay',function(){if(a.paused&&user!==false&&!a.__t){a.__t=1;go()}});
 ['click','touchend','keydown','pointerup'].forEach(function(e){window.addEventListener(e,function h(){if(user!==false&&a.paused)go();window.removeEventListener(e,h)},{passive:true})});
 b.addEventListener('click',function(ev){ev.stopPropagation();if(a.paused){user=true;go()}else{user=false;a.pause();ui()}});
 a.addEventListener('play',ui);a.addEventListener('pause',ui);
